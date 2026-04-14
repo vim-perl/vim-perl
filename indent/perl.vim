@@ -174,7 +174,7 @@ function! GetPerlIndent()
         let ind = ind - shiftwidth()
     endif
 
-    return ind
+    return ind > 0 ? ind : 0
 
 endfunction
 
