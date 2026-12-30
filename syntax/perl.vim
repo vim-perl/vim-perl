@@ -404,7 +404,7 @@ syn keyword perlStatementPackage	package contained
 if get(g:, "perl_sub_signatures", 0)
     syn match perlSubSignature "\s*([^)]*)" contained extend
 else
-    syn match perlSubPrototype "\s*([\\$@%&*\[\];]*)" contained extend
+    syn match perlSubPrototype "\s*([\\$@%&*_\[\];]*)" contained extend
 endif
 syn match perlSubAttribute "\s*:\s*\h\w*\%(([^)]*)\|\)" contained extend
 syn match perlSubName "\%(\h\|::\|'\w\)\%(\w\|::\|'\w\)*\s*" contained extend
@@ -470,15 +470,15 @@ if get(g:, 'perl_fold', 0)
       " EXPLANATION:
       " \<sub\>                  - "sub" keyword
       " \_[^;{]*                 - any characters, including new line, but not ";" or "{", zero or more times
-      " \%(([\\$@%&*\[\];]*)\)\= - prototype definition, \$@%&*[]; characters between (), zero or 1 times
+      " \%(([\\$@%&*_\[\];]*)\)\= - prototype definition, \$@%&*_[]; characters between (), zero or 1 times
       " \_[^;]*                  - any characters, including new line, but not ";" or "{", zero or more times
       " {                        - start subroutine block
-      syn region perlSubFold start="\<sub\>\_[^;{]*\%(([\\$@%&*\[\];]*)\)\=\_[^;{]*{" end="}" transparent fold keepend extend
+      syn region perlSubFold start="\<sub\>\_[^;{]*\%(([\\$@%&*_\[\];]*)\)\=\_[^;{]*{" end="}" transparent fold keepend extend
     else
       " EXPLANATION:
       " same, as above, but first non-space character after "sub" keyword must
       " be [A-Za-z_] 
-      syn region perlSubFold start="\<sub\>\s*\h\_[^;{]*\%(([\\$@%&*\[\];]*)\)\=\_[^;]*{" end="}" transparent fold keepend extend
+      syn region perlSubFold start="\<sub\>\s*\h\_[^;{]*\%(([\\$@%&*_\[\];]*)\)\=\_[^;]*{" end="}" transparent fold keepend extend
     endif
 
     syn region perlSubFold start="\<\%(BEGIN\|END\|CHECK\|INIT\|UNITCHECK\)\>\_s*{" end="}" transparent fold keepend

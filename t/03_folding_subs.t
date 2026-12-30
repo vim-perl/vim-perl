@@ -2,7 +2,7 @@ use strict;
 use warnings;
 use lib 'tools';
 
-use Test::More tests => 7;
+use Test::More tests => 8;
 use Local::VimFolds;
 
 my $folds = Local::VimFolds->new(
@@ -21,6 +21,12 @@ sub foo { # {{{
     my ( $self, @params ) = @_;
 
     print "hello!\n";
+} # }}}
+END_PERL
+
+$folds->folds_match(<<'END_PERL', 'test folds for a prototype with an optional underscore');
+sub optional_default ($;_) { # {{{
+    return;
 } # }}}
 END_PERL
 
